@@ -95,7 +95,7 @@ public final class ExempleServices
 }
 ```
 
-# How to a request ?
+# How to do a request ?
 
 ## With no cache
 
