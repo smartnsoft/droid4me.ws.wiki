@@ -150,6 +150,10 @@ final HttpResponse httpResponse = runRequest("https://jsonplaceholder.typicode.c
 
 //TODO
 
+# Cache local data
+
+//TODO
+
 # How to use Jackson ?
 
 //TODO
