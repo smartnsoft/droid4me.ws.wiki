@@ -114,7 +114,36 @@ final HttpResponse httpResponse = runRequest("https://jsonplaceholder.typicode.c
 The component also provides tools in order to compute and encode a URI from its path elements. Just use the `computeUri(String, String, Map)` method :
 
 ```java
-final HttpResponse httpResponse = runRequest(computeUri("https://jsonplaceholder.typicode.com", "/posts/" + id, null));
+final Map<String, String> parameters = new HashMap<>();
+parameters.put("userId", userId);
+
+final HttpResponse httpResponse = runRequest(computeUri("https://jsonplaceholder.typicode.com", "posts", parameters));
+```
+
+### Other HTTP verbs
+
+The component supports followings HTTP verbs :
+* GET
+* POST
+* PUT
+* DELETE
+* PATCH
+* HEAD
+* OPTIONS
+
+To run a HTTP request with the choosent HTTP verb, just use the `runRequest(String, CallType, Map<String, String>,
+      Map<String, String>, String, List<MultipartFile>)` with the appropriate parameters. This method returns a `HttpResponse` object that wraps the headers and the input stream resulting to the HTTP request, which are taken from the response.
+
+```java
+final Map<String, String> parameters = new HashMap<>();
+parameters.put("title", title);
+parameters.put("body", body);
+parameters.put("userId", userId);
+
+final Map<String, String> headers = new HashMap<>();
+headers.put("Content-type", "application/json; charset=UTF-8");
+
+final HttpResponse httpResponse = runRequest("https://jsonplaceholder.typicode.com/posts", CallType.Post, headers, parameters, null, null);
 ```
 
 ## With cache
