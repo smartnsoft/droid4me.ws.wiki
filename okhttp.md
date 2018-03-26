@@ -97,9 +97,25 @@ public final class ExempleServices
 
 # How to do a request ?
 
+**Note**: The component run all its HTTP requests in the calling thread!
+
 ## With no cache
 
-//TODO
+### A first simple GET request
+
+To run a simple HTTP GET method request, just use the `runRequest(String)` method with the URL to call as parameter. This method returns a `HttpResponse` object that wraps the headers and the input stream resulting to the HTTP request, which are taken from the response.
+
+```java
+final HttpResponse httpResponse = runRequest("https://jsonplaceholder.typicode.com/posts/1");
+```
+
+**Note:** This `runRequest(String)` method throws a `CallException` if the status code of the HTTP response does not belong to the `HttpURLConnection#HTTP_OK`, `HttpURLConnection#HTTP_MULT_CHOICE` range. Also if a connection issue occurred: the exception will embed the cause of the exception. If the `isConnected()` method returns `false`, no request will be attempted and a `CallException` exception will be thrown (embedding a `UnknownHostException` exception)
+
+The component also provides tools in order to compute and encode a URI from its path elements. Just use the `computeUri(String, String, Map)` method :
+
+```java
+final HttpResponse httpResponse = runRequest(computeUri("https://jsonplaceholder.typicode.com", "/posts/" + id, null));
+```
 
 ## With cache
 
@@ -108,3 +124,7 @@ public final class ExempleServices
 # How to use Jackson ?
 
 //TODO
+
+# Possible optimization
+
+You can optimize the behavior on the component listening for the network changes and use the `setConnected(boolean)` method in order to indicate that no Internet connectivity is available, or that the connectivity has been restored. The initial value is `true`. If the value is `false`, no request will be attempted and a `CallException` exception will be thrown (embedding a `UnknownHostException` exception)
